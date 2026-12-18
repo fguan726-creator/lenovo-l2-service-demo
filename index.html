@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联想 · L2 人机协同体验</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="l2.css">
+</head>
+<body class="l2">
+<header class="toolbar">
+  <div class="brand"><img src="assets/lenovo-logo.png" alt="Lenovo 联想"><h1>人机协同</h1><b>L2</b></div>
+  <nav id="switch" aria-label="显示视图">
+    <button data-view="both"><i data-icon="Columns2"></i>双端联动</button>
+    <button data-view="user"><i data-icon="Smartphone"></i>用户端</button>
+    <button data-view="desk"><i data-icon="Headset"></i>客服端<b id="nav-count"></b></button>
+  </nav>
+  <div class="tools">
+    <button data-act="batch" class="outline"><i data-icon="UsersRound"></i>模拟并发</button>
+    <label><i data-icon="Layers"></i><select aria-label="演示场景" id="scene"><option value="shop">国补与优惠</option><option value="repair">故障与送修</option></select><i data-icon="ChevronDown"></i></label>
+    <button data-act="restart" aria-label="重新体验" title="重新体验"><i data-icon="RotateCcw"></i><span>重置</span></button>
+    <button data-act="help" aria-label="体验说明" title="体验说明"><i data-icon="CircleHelp"></i></button>
+  </div>
+</header>
+<main id="stage">
+  <section class="client side">
+    <header class="section-label"><i data-icon="Smartphone"></i><h2>用户端</h2><span id="who"></span><button data-pop="user" title="新窗口打开用户端" aria-label="新窗口打开用户端"><i data-icon="ExternalLink"></i></button></header>
+    <div class="surface chat">
+      <header id="client-head" class="chat-head"></header>
+      <details id="progress"><summary></summary><p></p></details>
+      <div id="client-log" class="log" role="log" aria-label="用户对话"></div>
+      <footer class="compose">
+        <div class="chips" id="user-quick"></div>
+        <form id="user-form"><textarea rows="2" maxlength="300" placeholder="请输入消息" aria-label="用户消息"></textarea><button type="submit" disabled>发送</button></form>
+      </footer>
+    </div>
+  </section>
+  <section class="desk side">
+    <header class="section-label"><i data-icon="Headset"></i><h2>客服工作台</h2><button data-pop="desk" title="新窗口打开客服端" aria-label="新窗口打开客服端"><i data-icon="ExternalLink"></i></button><button id="inbox" data-act="inbox"></button><small class="staff"><em></em>小张 · 在线</small></header>
+    <div id="lineup"><div id="queue" aria-label="在线会话"></div><button data-act="inbox" id="all" aria-label="会话与待办"></button></div>
+    <div class="surface workspace">
+      <div id="compact-tabs"><button data-tab="chat">客户会话</button><button data-tab="assist">工作区</button></div>
+      <section class="chat">
+        <header id="desk-head" class="chat-head"></header>
+        <div id="desk-log" class="log" role="log" aria-label="客服会话"></div>
+        <footer class="compose">
+          <div class="chips" id="desk-quick"></div>
+          <form id="agent-form"><textarea rows="2" maxlength="300" placeholder="回复客户" aria-label="坐席回复"></textarea><button type="submit" disabled>发送</button></form>
+        </footer>
+      </section>
+      <aside>
+        <nav class="tabs"><button data-panel="assist">乐享协作</button><button data-panel="profile">客户资料</button><button data-panel="history">协作记录</button></nav>
+        <div class="scroll" id="work"></div>
+        <footer class="internal">
+          <div id="commands" class="chips"></div>
+          <form id="bot-form"><textarea aria-label="内部指令" rows="2" maxlength="180" placeholder="委托乐享查优惠、查库存…"></textarea><button type="submit" aria-label="提交内部指令" disabled><i data-icon="Send"></i></button></form>
+        </footer>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="guide"><i data-icon="Lightbulb"></i><strong>体验提示</strong><span id="tip" role="status"></span><small id="mock">本地模拟 · 双端同步</small><div id="alert" role="status" hidden></div></footer>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="icons.js"></script>
+<script src="model.js"></script>
+<script src="view.js"></script>
+<script src="queue.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
